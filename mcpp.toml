@@ -1,0 +1,189 @@
+# Module wrapper; upstream API preserved. Policy: mcpp-index/docs/mwrap.md.
+[package]
+namespace   = "mcpplibs.mwrap"
+name        = "libjpeg_turbo"
+version     = "3.2.1"
+description = "libjpeg-turbo 3.2.1 C++ modules for mcpp (import mcpplibs.mwrap.libjpeg_turbo;): the TurboJPEG API — JPEG compression, decompression and lossless transforms"
+license     = "Apache-2.0"
+authors     = ["mcpp-community"]
+repo        = "https://github.com/mcpplibs/libjpeg-turbo-m"
+platforms   = ["linux", "macos", "windows"]
+
+[targets.libjpeg_turbo]
+kind = "lib"
+
+[build]
+# The library is vendored byte for byte from the 3.2.1 release under
+# upstream/libjpeg-turbo and built as upstream's TurboJPEG static library is
+# (the list is upstream's TURBOJPEG_SOURCES, recorded in upstream/documents.json),
+# with three choices: no SIMD extensions (the C code, whose results the
+# extensions reproduce), libspng against the zlib of the index instead of the
+# in-tree copy (upstream's WITH_SYSTEM_ZLIB), and floating-point contraction
+# off, so the floating-point DCT gives the same result on every machine.
+# port/include is what consumers see: the public headers by forwarding, and
+# the three headers upstream's build configures (jconfig.h, jconfigint.h,
+# jversion.h), written out for the compilers mcpp builds with.
+sources = [
+    "src/*.cppm",
+    "upstream/libjpeg-turbo/src/jaricom.c",
+    "upstream/libjpeg-turbo/src/jcapimin.c",
+    "upstream/libjpeg-turbo/src/jcarith.c",
+    "upstream/libjpeg-turbo/src/jchuff.c",
+    "upstream/libjpeg-turbo/src/jcicc.c",
+    "upstream/libjpeg-turbo/src/jcinit.c",
+    "upstream/libjpeg-turbo/src/jclhuff.c",
+    "upstream/libjpeg-turbo/src/jcmarker.c",
+    "upstream/libjpeg-turbo/src/jcmaster.c",
+    "upstream/libjpeg-turbo/src/jcomapi.c",
+    "upstream/libjpeg-turbo/src/jcparam.c",
+    "upstream/libjpeg-turbo/src/jcphuff.c",
+    "upstream/libjpeg-turbo/src/jctrans.c",
+    "upstream/libjpeg-turbo/src/jdapimin.c",
+    "upstream/libjpeg-turbo/src/jdarith.c",
+    "upstream/libjpeg-turbo/src/jdatadst-tj.c",
+    "upstream/libjpeg-turbo/src/jdatadst.c",
+    "upstream/libjpeg-turbo/src/jdatasrc-tj.c",
+    "upstream/libjpeg-turbo/src/jdatasrc.c",
+    "upstream/libjpeg-turbo/src/jdhuff.c",
+    "upstream/libjpeg-turbo/src/jdicc.c",
+    "upstream/libjpeg-turbo/src/jdinput.c",
+    "upstream/libjpeg-turbo/src/jdlhuff.c",
+    "upstream/libjpeg-turbo/src/jdmarker.c",
+    "upstream/libjpeg-turbo/src/jdmaster.c",
+    "upstream/libjpeg-turbo/src/jdphuff.c",
+    "upstream/libjpeg-turbo/src/jdtrans.c",
+    "upstream/libjpeg-turbo/src/jerror.c",
+    "upstream/libjpeg-turbo/src/jfdctflt.c",
+    "upstream/libjpeg-turbo/src/jmemmgr.c",
+    "upstream/libjpeg-turbo/src/jmemnobs.c",
+    "upstream/libjpeg-turbo/src/jpeg_nbits.c",
+    "upstream/libjpeg-turbo/src/rdbmp.c",
+    "upstream/libjpeg-turbo/src/spng/spng.c",
+    "upstream/libjpeg-turbo/src/transupp.c",
+    "upstream/libjpeg-turbo/src/turbojpeg.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcapistd-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcapistd-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcapistd-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jccoefct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jccoefct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jccolor-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jccolor-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jccolor-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcdctmgr-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcdctmgr-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcdiffct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcdiffct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcdiffct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jclossls-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jclossls-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jclossls-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcmainct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcmainct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcmainct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcprepct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcprepct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcprepct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcsample-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcsample-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jcsample-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdapistd-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdapistd-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdapistd-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdcoefct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdcoefct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdcolor-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdcolor-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdcolor-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jddctmgr-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jddctmgr-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jddiffct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jddiffct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jddiffct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdlossls-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdlossls-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdlossls-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdmainct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdmainct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdmainct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdmerge-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdmerge-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdpostct-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdpostct-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdpostct-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdsample-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdsample-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jdsample-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jfdctfst-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jfdctfst-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jfdctint-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jfdctint-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctflt-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctflt-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctfst-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctfst-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctint-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctint-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctred-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jidctred-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jquant1-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jquant1-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jquant2-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jquant2-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/jutils-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/jutils-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/jutils-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdpng-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdpng-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdpng-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdppm-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdppm-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/rdppm-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrpng-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrpng-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrpng-8.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrppm-12.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrppm-16.c",
+    "upstream/libjpeg-turbo/src/wrapper/wrppm-8.c",
+    "upstream/libjpeg-turbo/src/wrbmp.c",
+]
+include_dirs = ["port/include"]
+# _GNU_SOURCE: mcpp compiles C as strict ISO C, where glibc does not declare
+# setenv and the like, which upstream (built as GNU C) uses.
+cflags       = ["-D_GNU_SOURCE", "-DBMP_SUPPORTED", "-DPNG_SUPPORTED", "-DSPNG_STATIC", "-DPPM_SUPPORTED", "-ffp-contract=off"]
+
+[dependencies]
+compat.zlib = "1.3.2"
+
+[dev-dependencies]
+compat.gtest = "1.15.2"
+
+[package.metadata.mwrap]
+upstream-version = "3.2.1"
+
+[[runtime.deploy]]
+from = "LICENSE"
+to   = "licenses/libjpeg_turbo"
+
+[[runtime.deploy]]
+from = "NOTICE"
+to   = "licenses/libjpeg_turbo"
+
+[[runtime.deploy]]
+from = "upstream/libjpeg-turbo/LICENSE.md"
+to   = "licenses/libjpeg_turbo/upstream/libjpeg-turbo"
+
+[[runtime.deploy]]
+from = "upstream/libjpeg-turbo/README.md"
+to   = "licenses/libjpeg_turbo/upstream/libjpeg-turbo"
+
+[[runtime.deploy]]
+from = "upstream/libjpeg-turbo/README.ijg"
+to   = "licenses/libjpeg_turbo/upstream/libjpeg-turbo"
+
+[[runtime.deploy]]
+from = "upstream/libjpeg-turbo/src/spng/LICENSE"
+to   = "licenses/libjpeg_turbo/upstream/libjpeg-turbo/src/spng"
+
+[[runtime.deploy]]
+from = "upstream/libjpeg-turbo/src/spng/libpng-LICENSE.txt"
+to   = "licenses/libjpeg_turbo/upstream/libjpeg-turbo/src/spng"

@@ -1,0 +1,4 @@
+[template]
+description  = "Read a JPEG's size and decode it to RGB with import mcpplibs.mwrap.libjpeg_turbo"
+default      = true
+post_message = "Run `mcpp run`, or `mcpp run -- <file.jpg>` for your own picture."

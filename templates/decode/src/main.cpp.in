@@ -1,0 +1,61 @@
+// A JPEG — one made here, or the file named on the command line — read with
+// the TurboJPEG API through import mcpplibs.mwrap.libjpeg_turbo: its size and
+// how its colour is sampled, then its pixels as RGB.
+import std;
+import mcpplibs.mwrap.libjpeg_turbo;
+
+namespace {
+
+namespace jpeg = mcpplibs::mwrap::libjpeg_turbo;
+
+// A small picture compressed in memory: a slope of red across, of green down.
+std::vector<unsigned char> made_here() {
+    constexpr int width = 64, height = 48;
+    std::vector<unsigned char> pixels(width * height * 3);
+    for (int row = 0; row < height; ++row)
+        for (int column = 0; column < width; ++column) {
+            pixels[(row * width + column) * 3 + 0] = static_cast<unsigned char>(column * 4);
+            pixels[(row * width + column) * 3 + 1] = static_cast<unsigned char>(row * 5);
+            pixels[(row * width + column) * 3 + 2] = 128;
+        }
+    tjhandle encoder = jpeg::tj3Init(TJINIT_COMPRESS);
+    tj3Set(encoder, TJPARAM_QUALITY, 90);
+    tj3Set(encoder, TJPARAM_SUBSAMP, TJSAMP_420);
+    unsigned char* written = nullptr;
+    std::size_t size = 0;
+    std::vector<unsigned char> file;
+    if (tj3Compress8(encoder, pixels.data(), width, 0, height, TJPF_RGB, &written, &size) == 0) file.assign(written, written + size);
+    tj3Free(written);
+    tj3Destroy(encoder);
+    return file;
+}
+
+std::vector<unsigned char> read(const char* path) {
+    std::ifstream in(path, std::ios::binary);
+    return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    const std::vector<unsigned char> file = argc > 1 ? read(argv[1]) : made_here();
+    tjhandle decoder = jpeg::tj3Init(TJINIT_DECOMPRESS);
+    if (!decoder || tj3DecompressHeader(decoder, file.data(), file.size()) != 0) {
+        std::println("not a JPEG: {}", tj3GetErrorStr(decoder));
+        tj3Destroy(decoder);
+        return 1;
+    }
+    const int width = tj3Get(decoder, TJPARAM_JPEGWIDTH), height = tj3Get(decoder, TJPARAM_JPEGHEIGHT), sampling = tj3Get(decoder, TJPARAM_SUBSAMP);
+    std::println("{} bytes: {} x {}, {} bits a sample, chroma blocks {} x {}", file.size(), width, height, tj3Get(decoder, TJPARAM_PRECISION),
+                 sampling >= 0 && sampling < jpeg::TJ_NUMSAMP ? jpeg::tjMCUWidth[sampling] : 0, sampling >= 0 && sampling < jpeg::TJ_NUMSAMP ? jpeg::tjMCUHeight[sampling] : 0);
+    std::vector<unsigned char> pixels(static_cast<std::size_t>(width) * height * jpeg::tjPixelSize[TJPF_RGB]);
+    if (tj3Decompress8(decoder, file.data(), file.size(), pixels.data(), 0, TJPF_RGB) != 0) {
+        std::println("it does not decode: {}", tj3GetErrorStr(decoder));
+        tj3Destroy(decoder);
+        return 1;
+    }
+    const unsigned char* middle = &pixels[(static_cast<std::size_t>(height / 2) * width + width / 2) * 3];
+    std::println("the pixel in the middle: {} {} {}", middle[0], middle[1], middle[2]);
+    tj3Destroy(decoder);
+    return 0;
+}
