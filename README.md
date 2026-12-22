@@ -27,7 +27,7 @@ same pixels, and a picture compresses to the same bytes, on every platform.
 ## Getting started
 
 ```sh
-mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1
+mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.1
 cd picture
 mcpp run
 ```
@@ -38,7 +38,7 @@ your own.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
 ```
 
 ```cpp

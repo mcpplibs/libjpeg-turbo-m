@@ -2,7 +2,7 @@
 [package]
 namespace   = "mcpplibs.mwrap"
 name        = "libjpeg_turbo"
-version     = "3.2.1"
+version     = "3.2.1.1"
 description = "libjpeg-turbo 3.2.1 C++ modules for mcpp (import mcpplibs.mwrap.libjpeg_turbo;): the TurboJPEG API — JPEG compression, decompression and lossless transforms"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -152,7 +152,8 @@ include_dirs = ["port/include"]
 cflags       = ["-D_GNU_SOURCE", "-DBMP_SUPPORTED", "-DPNG_SUPPORTED", "-DSPNG_STATIC", "-DPPM_SUPPORTED", "-ffp-contract=off"]
 
 [dependencies]
-compat.zlib = "1.3.2"
+# A range: a program may take a newer zlib (1.4) and link one copy. 3.2.1.1.
+compat.zlib = "^1.3.2"
 
 [dev-dependencies]
 compat.gtest = "1.15.2"
