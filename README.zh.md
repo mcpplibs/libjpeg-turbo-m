@@ -24,7 +24,7 @@
 ## 快速开始
 
 ```sh
-mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1
+mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.1
 cd picture
 mcpp run
 ```
@@ -34,7 +34,7 @@ mcpp run
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
 ```
 
 ```cpp
