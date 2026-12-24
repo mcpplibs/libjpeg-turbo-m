@@ -2,7 +2,7 @@
 [package]
 namespace   = "mcpplibs.mwrap"
 name        = "libjpeg_turbo"
-version     = "3.2.1.1"
+version     = "3.2.1.2"
 description = "libjpeg-turbo 3.2.1 C++ modules for mcpp (import mcpplibs.mwrap.libjpeg_turbo;): the TurboJPEG API — JPEG compression, decompression and lossless transforms"
 license     = "Apache-2.0"
 authors     = ["mcpp-community"]
@@ -17,9 +17,11 @@ kind = "lib"
 # upstream/libjpeg-turbo and built as upstream's TurboJPEG static library is
 # (the list is upstream's TURBOJPEG_SOURCES, recorded in upstream/documents.json),
 # with three choices: no SIMD extensions (the C code, whose results the
-# extensions reproduce), libspng against the zlib of the index instead of the
-# in-tree copy (upstream's WITH_SYSTEM_ZLIB), and floating-point contraction
-# off, so the floating-point DCT gives the same result on every machine.
+# extensions reproduce), zlib and libspng of the index instead of the in-tree
+# copies, and floating-point contraction off, so the floating-point DCT gives
+# the same result on every machine. The in-tree spng.h stays (rdpng.c and
+# wrpng.c include it by its path); its code is compat.libspng's, so a program
+# that also uses libspng links one copy. 3.2.1.2.
 # port/include is what consumers see: the public headers by forwarding, and
 # the three headers upstream's build configures (jconfig.h, jconfigint.h,
 # jversion.h), written out for the compilers mcpp builds with.
@@ -58,7 +60,6 @@ sources = [
     "upstream/libjpeg-turbo/src/jmemnobs.c",
     "upstream/libjpeg-turbo/src/jpeg_nbits.c",
     "upstream/libjpeg-turbo/src/rdbmp.c",
-    "upstream/libjpeg-turbo/src/spng/spng.c",
     "upstream/libjpeg-turbo/src/transupp.c",
     "upstream/libjpeg-turbo/src/turbojpeg.c",
     "upstream/libjpeg-turbo/src/wrapper/jcapistd-12.c",
@@ -154,6 +155,7 @@ cflags       = ["-D_GNU_SOURCE", "-DBMP_SUPPORTED", "-DPNG_SUPPORTED", "-DSPNG_S
 [dependencies]
 # A range: a program may take a newer zlib (1.4) and link one copy. 3.2.1.1.
 compat.zlib = "^1.3.2"
+compat.libspng = "^0.7.4"
 
 [dev-dependencies]
 compat.gtest = "1.15.2"

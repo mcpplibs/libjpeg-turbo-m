@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vendors the files libjpeg-turbo's TurboJPEG static library is built from (WITH_SIMD off, system zlib) and records them."""
+"""Vendors the files libjpeg-turbo's TurboJPEG static library is built from (WITH_SIMD off, system zlib and libspng) and records them."""
 import hashlib, json, re, shutil, sys
 from pathlib import Path
 
@@ -13,7 +13,6 @@ compiled += ['src/jaricom.c', 'src/jcarith.c', 'src/jdarith.c']
 turbo = cmake[cmake.index('src/turbojpeg.c src/transupp.c'):]
 turbo = turbo[:turbo.index(')')]
 compiled += re.findall(r'src/[\w/.-]+\.c', turbo)
-compiled += ['src/spng/spng.c']
 seen, queue = set(), list(compiled)
 while queue:
     rel = queue.pop()
@@ -40,7 +39,7 @@ def put(rel):
 record = {
     'upstream': f'https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/{VERSION}/libjpeg-turbo-{VERSION}.tar.gz',
     'upstream_sha256': hashlib.sha256(tarball.read_bytes()).hexdigest(),
-    'pruning': "What upstream's TurboJPEG static library is built from with WITH_SIMD off and the system's zlib: the libjpeg and TurboJPEG sources and their headers, the precision wrappers, the image-file readers and writers tj3LoadImage and tj3SaveImage use, and the in-tree libspng, with the three templates the configuration headers under port/include are made from and one of upstream's test images. Not vendored: the SIMD extensions, the in-tree zlib, the command-line programs, the Java bindings, the tests and the other test images, the build system.",
+    'pruning': "What upstream's TurboJPEG static library is built from with WITH_SIMD off, the system's zlib and compat.libspng: the libjpeg and TurboJPEG sources and their headers, the precision wrappers, the image-file readers and writers tj3LoadImage and tj3SaveImage use, and the header of the in-tree libspng, with the three templates the configuration headers under port/include are made from and one of upstream's test images. Not vendored: the SIMD extensions, the in-tree zlib, the in-tree spng.c (compat.libspng builds it), the command-line programs, the Java bindings, the tests and the other test images, the build system.",
     'documents': [put(rel) for rel in documents],
     'sources': [put(rel) for rel in sorted(seen) + templates],
     'compiled': sorted(compiled),

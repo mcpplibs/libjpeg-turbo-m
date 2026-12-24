@@ -2,6 +2,7 @@
 // the pixels upstream's own regression test expects, a picture compressed and
 // read back, and a lossless transform.
 #include <gtest/gtest.h>
+#include <spng.h>
 
 import std;
 import mcpplibs.mwrap.libjpeg_turbo;
@@ -203,6 +204,28 @@ TEST(Errors, WhatIsNoJpegIsRefusedWithItsReason) {
     EXPECT_EQ(tj3DecompressHeader(decoder.handle, nothing.data(), nothing.size()), -1);
     EXPECT_EQ(tj3GetErrorCode(decoder.handle), TJERR_FATAL);
     EXPECT_GT(std::string_view(tj3GetErrorStr(decoder.handle)).size(), 0u);
+}
+
+// tj3SaveImage and tj3LoadImage read and write PNG with libspng: compat.libspng's, which this program names too.
+TEST(PngFiles, ASavedPictureIsLoadedAgainByTheOneLibspngOfTheProgram) {
+    EXPECT_STREQ(spng_version_string(), "0.7.4");
+    constexpr int width = 40, height = 24;
+    const auto pixels = painted(width, height);
+    const std::string path = (std::filesystem::temp_directory_path() / "mwrap_libjpeg_turbo_test.png").string();
+    Handle tj(TJINIT_COMPRESS);
+    ASSERT_EQ(tj3SaveImage8(tj.handle, path.c_str(), pixels.data(), width, 0, height, TJPF_RGB), 0) << tj3GetErrorStr(tj.handle);
+    const auto written = bytes_of(path);
+    ASSERT_GT(written.size(), 8u);
+    EXPECT_EQ(std::string(written.begin() + 1, written.begin() + 4), "PNG");
+    int loaded_width = 0, loaded_height = 0, format = TJPF_RGB;
+    unsigned char* loaded = tj3LoadImage8(tj.handle, path.c_str(), &loaded_width, 1, &loaded_height, &format);
+    ASSERT_NE(loaded, nullptr) << tj3GetErrorStr(tj.handle);
+    EXPECT_EQ(loaded_width, width);
+    EXPECT_EQ(loaded_height, height);
+    EXPECT_EQ(format, TJPF_RGB);
+    EXPECT_TRUE(std::ranges::equal(std::span(loaded, pixels.size()), pixels));
+    tj3Free(loaded);
+    std::filesystem::remove(path);
 }
 
 TEST(Constants, TheHeadersMacrosAndTablesByTheirNames) {
