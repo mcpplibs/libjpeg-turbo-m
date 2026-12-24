@@ -6,9 +6,10 @@ Upstream code, copied interfaces and dependencies retain their original
 licenses and copyright notices. libjpeg-turbo is Copyright (C) 1991-2026 The
 libjpeg-turbo Project and many others, and is covered by the IJG (Independent
 JPEG Group) License and the Modified (3-clause) BSD License: "This software is
-based in part on the work of the Independent JPEG Group." The in-tree libspng
-(Copyright (c) 2018-2023 Randy) is under the BSD 2-Clause License and carries
-code under the libpng license. The original README, LICENSE.md, README.ijg and
+based in part on the work of the Independent JPEG Group." libspng
+(Copyright (c) 2018-2023 Randy), whose header is vendored and whose code is the
+dependency compat.libspng, is under the BSD 2-Clause License and carries code
+under the libpng license. The original README, LICENSE.md, README.ijg and
 libspng's license files are retained in upstream/libjpeg-turbo/, together with
 the vendored sources. Provenance and checksums are recorded in
 upstream/documents.json.

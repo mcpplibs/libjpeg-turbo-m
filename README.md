@@ -13,9 +13,10 @@ The upstream C API is unchanged: every enumeration, enumerator, structure and
 function of `<turbojpeg.h>` is the upstream global. The library is vendored byte
 for byte from the 3.2.1 release and built from the sources upstream's TurboJPEG
 static library is built from, with three choices: the C code without the SIMD
-extensions, libspng against the index's zlib (`compat.zlib`; upstream's
-`WITH_SYSTEM_ZLIB`) instead of the in-tree copy, and floating-point contraction
-off. The default path is whole numbers throughout, so a file decodes to the
+extensions, zlib and libspng from the index (`compat.zlib`, `compat.libspng`)
+instead of the in-tree copies, so a program that uses them too links one of
+each, and floating-point contraction off. The default path is whole numbers
+throughout, so a file decodes to the
 same pixels, and a picture compresses to the same bytes, on every platform.
 
 ## Modules
@@ -27,7 +28,7 @@ same pixels, and a picture compresses to the same bytes, on every platform.
 ## Getting started
 
 ```sh
-mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.1
+mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.2
 cd picture
 mcpp run
 ```
@@ -38,7 +39,7 @@ your own.
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.2"
 ```
 
 ```cpp

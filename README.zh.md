@@ -11,8 +11,8 @@
 
 上游的 C API 保持原样：`<turbojpeg.h>` 里的每个枚举、枚举值、结构和函数都是上游的全局实体。
 库逐字节取自 3.2.1 发布包，按上游 TurboJPEG 静态库的源文件清单构建，有三处选择：只用 C 代码、
-不带 SIMD 扩展；libspng 链接索引里的 zlib（`compat.zlib`，即上游的 `WITH_SYSTEM_ZLIB`），不用
-树内副本；关闭浮点收缩。默认路径全程整数运算，所以同一个文件在各平台解出相同的像素，同一幅
+不带 SIMD 扩展；zlib 和 libspng 用索引里的包（`compat.zlib`、`compat.libspng`）而不是树内副本，
+所以同时用到它们的程序各只链接一份；关闭浮点收缩。默认路径全程整数运算，所以同一个文件在各平台解出相同的像素，同一幅
 图在各平台压出相同的字节。
 
 ## Modules
@@ -24,7 +24,7 @@
 ## 快速开始
 
 ```sh
-mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.1
+mcpp new picture --template mcpplibs.mwrap.libjpeg_turbo@3.2.1.2
 cd picture
 mcpp run
 ```
@@ -34,7 +34,7 @@ mcpp run
 
 ```toml
 [dependencies]
-mcpplibs.mwrap.libjpeg_turbo = "3.2.1.1"
+mcpplibs.mwrap.libjpeg_turbo = "3.2.1.2"
 ```
 
 ```cpp

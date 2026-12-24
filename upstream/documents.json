@@ -1,7 +1,7 @@
 {
   "upstream": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz",
   "upstream_sha256": "c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f",
-  "pruning": "What upstream's TurboJPEG static library is built from with WITH_SIMD off and the system's zlib: the libjpeg and TurboJPEG sources and their headers, the precision wrappers, the image-file readers and writers tj3LoadImage and tj3SaveImage use, and the in-tree libspng, with the three templates the configuration headers under port/include are made from and one of upstream's test images. Not vendored: the SIMD extensions, the in-tree zlib, the command-line programs, the Java bindings, the tests and the other test images, the build system.",
+  "pruning": "What upstream's TurboJPEG static library is built from with WITH_SIMD off, the system's zlib and compat.libspng: the libjpeg and TurboJPEG sources and their headers, the precision wrappers, the image-file readers and writers tj3LoadImage and tj3SaveImage use, and the header of the in-tree libspng, with the three templates the configuration headers under port/include are made from and one of upstream's test images. Not vendored: the SIMD extensions, the in-tree zlib, the in-tree spng.c (compat.libspng builds it), the command-line programs, the Java bindings, the tests and the other test images, the build system.",
   "documents": [
     {
       "path": "upstream/libjpeg-turbo/LICENSE.md",
@@ -499,11 +499,6 @@
       "path": "upstream/libjpeg-turbo/src/rdppm.c",
       "source": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.2.1/src/rdppm.c",
       "sha256": "116558f705add72b5b8f9f68c9243b6dc3f74d34c666693345851edcc3aa80fc"
-    },
-    {
-      "path": "upstream/libjpeg-turbo/src/spng/spng.c",
-      "source": "https://github.com/libjpeg-turbo/libjpeg-turbo/blob/3.2.1/src/spng/spng.c",
-      "sha256": "9ed2e418dd4335b93e9e818ae4a6610c036b93a2ed299bc514837d404529cc24"
     },
     {
       "path": "upstream/libjpeg-turbo/src/spng/spng.h",
@@ -1025,7 +1020,6 @@
     "src/jmemnobs.c",
     "src/jpeg_nbits.c",
     "src/rdbmp.c",
-    "src/spng/spng.c",
     "src/transupp.c",
     "src/turbojpeg.c",
     "src/wrapper/jcapistd-12.c",
